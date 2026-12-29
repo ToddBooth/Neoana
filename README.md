@@ -1,21 +1,35 @@
-# Neoana Assistant
+# Neoana Assistant · One AI agent for staff and visitors
 
-I built one AI agent that answers questions in two places. Staff use it in Gemini Enterprise, and visitors reach it through a public chat website. Both interfaces use the same approved company material.
+I built a company assistant that answers staff in Gemini Enterprise and visitors on a public website. Both channels use the same private agent and approved company material. The website can request an answer without holding the model key.
 
-[Explore the Neoana Assistant architecture in Claude](https://claude.ai/artifact/R1LfohjKt88Uwy3g96eHXD)
+[**Explore the Neoana Assistant architecture in Claude**](https://claude.ai/artifact/R1LfohjKt88Uwy3g96eHXD)
+
+To try the assistant, choose **Open the agent chat website** in the design. Ask “What is the Teardown?” and follow up with “How can I contact Neoana?”
+
+## What happens when a customer asks for a promise?
+
+> Can you guarantee a custom delivery date?
+
+If the approved material contains no such commitment, the assistant should explain the gap and direct the visitor to a person. I use this example to illustrate the handoff I designed. Testing answer quality would require checking both channels for invented promises and inconsistent facts.
 
 ## One codebase, two Cloud Run services
 
-Cloud Build produces one Docker image. I deploy it as two services with different responsibilities and permissions.
+Cloud Build produces one container image. I deploy it twice with different identities and permissions.
 
 | Service | Responsibility |
-| --- | --- |
-| Public website | Accepts visitor questions, tracks daily spending in Firestore and calls the agent with a Google-signed identity token. |
-| Private agent | Handles Agent2Agent (A2A) requests from Gemini Enterprise and the website, retrieves approved content and calls the model. |
+|---|---|
+| Public chat website | Accepts visitor questions, reserves budget and sends the private agent a Google-signed identity token. |
+| Private agent | Receives Agent2Agent requests from the website and Gemini Enterprise, uses approved content and calls the model. |
 
-## Access and answer quality
+The private agent calls OpenAI and is the only service that can read the model key in Secret Manager. Firestore keeps the daily spending record across web service restarts. I added a credential check before deployment and a second check on the compiled browser widget and source map.
 
-I gave the website permission to call the agent while keeping the model key in Secret Manager, accessible only to the private agent. Each service runs under its own identity. Firestore preserves the website’s daily spending record across restarts.
+## What I verified
 
-When the approved material does not answer a question, the assistant directs the visitor to a person. The documented configuration uses OpenAI GPT-6.2 Sol and can switch to Gemini or Claude through a model setting.
+The December 2026 offline suite passed **147 tests** across 134 backend tests and 13 widget tests. The checks include whether the website works without a model key, whether agent errors expose internal details and whether concurrent requests can exceed the remaining budget.
+
+I also tested the deployment check with a synthetic credential. Both deployment scripts stopped before contacting Google Cloud. These checks cover service behavior and release controls. They do not measure conversational accuracy.
+
+## Where I reused the design
+
+I adapted the same public-to-private service boundary for [AgiUni Tutor](https://github.com/ToddBooth/agiuni-tutor). I replaced company material with course documents and added line-level citations so students can verify the advice.
 
