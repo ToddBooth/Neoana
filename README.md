@@ -6,6 +6,17 @@ I built a company assistant that answers staff in Gemini Enterprise and visitors
 
 To try the assistant, choose **Open the agent chat website** in the design. Ask “What is the Teardown?” and follow up with “How can I contact Neoana?”
 
+## Cloud services and vendors
+
+**9 cloud services across 2 vendors · Google Cloud (8) and OpenAI (1).** Google Cloud connects the staff and visitor channels to one private agent. OpenAI generates the replies.
+
+| Vendor | Count | Services |
+|---|---:|---|
+| Google Cloud | 8 | Cloud Run, Gemini Enterprise, IAM, Secret Manager, Firestore, Cloud Build, Artifact Registry, Cloud Logging |
+| OpenAI | 1 | Responses API |
+
+The count covers the documented production configuration. The agent also supports Anthropic Claude and Google Gemini as alternative models. Those options and optional OpenAI file search are excluded.
+
 ## What happens when a customer asks for a promise?
 
 > Can you guarantee a custom delivery date?
