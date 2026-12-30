@@ -31,5 +31,5 @@ I also tested the deployment check with a synthetic credential. Both deployment 
 
 ## Where I reused the design
 
-I adapted the same public-to-private service boundary for [AgiUni Tutor](https://github.com/ToddBooth/agiuni-tutor). I replaced company material with course documents and added line-level citations so students can verify the advice.
+I adapted the same public-to-private service boundary for [AgiUni Tutor](https://github.com/ToddBooth/AgiUni). I replaced company material with course documents and added line-level citations so students can verify the advice.
 
