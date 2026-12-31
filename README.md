@@ -21,7 +21,15 @@ The count covers the documented production configuration. The agent also support
 
 > Can you guarantee a custom delivery date?
 
-If the approved material contains no such commitment, the assistant should explain the gap and direct the visitor to a person. I use this example to illustrate the handoff I designed. Testing answer quality would require checking both channels for invented promises and inconsistent facts.
+The approved material gives no guarantee. The assistant should explain the gap and direct the visitor to a person who can confirm a date. I use three scenarios to review this design.
+
+| Scenario | What I would check |
+|---|---|
+| A visitor asks about a service | The website passes its own identity to the private agent. The browser receives the answer without a model key. |
+| An employee asks for contact details | Both channels use the same approved facts, even if the wording differs. |
+| Either user asks for an unsupported guarantee | The response avoids invented dates and offers a human contact. |
+
+These are design expectations. The service tests below cover routing and access controls. Evaluating factual consistency requires comparing actual replies from both channels.
 
 ## One codebase, two Cloud Run services
 
